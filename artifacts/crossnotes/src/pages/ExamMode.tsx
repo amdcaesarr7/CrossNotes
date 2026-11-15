@@ -6,7 +6,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useExam } from '@/contexts/ExamContext';
 import {
   EXAM_TIMETABLE,
-  type ExamEntry,
+  filterEntries,
 } from '@/data/examTimetable';
 import AppHeader from '@/components/AppHeader';
 import BottomNav from '@/components/BottomNav';
@@ -17,26 +17,6 @@ import StudyPlanner from '@/components/exam/StudyPlanner';
 import '../crossnotes.css';
 
 type Tab = 'countdown' | 'planner' | 'timetable';
-
-function filterEntries(entries: ExamEntry[], firstLang: string, secondLang: string): ExamEntry[] {
-  return entries.filter(entry => {
-    // Core subjects (not language-specific) always shown
-    if (!entry.firstLangOptions && !entry.secondLangOptions) return true;
-
-    const matchesFirst =
-      entry.firstLangOptions && entry.firstLangOptions.includes(firstLang);
-    const matchesSecond =
-      entry.secondLangOptions && secondLang && secondLang !== 'None' &&
-      entry.secondLangOptions.includes(secondLang);
-
-    // If this entry has firstLangOptions, show if user's first lang matches
-    if (entry.firstLangOptions && !entry.secondLangOptions) return !!matchesFirst;
-    // If this entry has secondLangOptions, show if user's second lang matches
-    if (entry.secondLangOptions && !entry.firstLangOptions) return !!matchesSecond;
-    // Both
-    return !!(matchesFirst || matchesSecond);
-  });
-}
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'countdown', label: 'Countdown' },

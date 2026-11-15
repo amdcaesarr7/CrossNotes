@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  BellRing,
   MessageSquareText,
   Moon,
   Sun,
@@ -11,6 +12,13 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useSound } from '@/contexts/SoundContext';
 import { VOICE } from '@/lib/voice';
 import InstallPanel from '@/components/InstallPanel';
+import { EXAM_NOTIFY_SETTINGS } from '@/lib/mewNotifyLines';
+import {
+  isExamNotifyEnabled,
+  requestExamNotifyPermission,
+  setExamNotifyEnabled,
+} from '@/lib/examNotify';
+import { isNotificationSupported } from '@/lib/notifications';
 
 interface SettingsDialogProps {
   open: boolean;
@@ -22,6 +30,34 @@ interface SettingsDialogProps {
 export default function SettingsDialog({ open, onClose, onFeedback }: SettingsDialogProps) {
   const { isDark, toggleDark } = useTheme();
   const { soundOn, toggleSound } = useSound();
+  const [examNotify, setExamNotify] = useState(() => isExamNotifyEnabled());
+  const [notifyBlocked, setNotifyBlocked] = useState(false);
+
+  // Re-read on open: the browser permission may have been revoked meanwhile.
+  useEffect(() => {
+    if (!open) return;
+    setExamNotify(isExamNotifyEnabled());
+    setNotifyBlocked(isNotificationSupported() && Notification.permission === 'denied');
+  }, [open]);
+
+  const toggleExamNotify = async () => {
+    if (examNotify) {
+      setExamNotifyEnabled(false);
+      setExamNotify(false);
+      return;
+    }
+    const result = await requestExamNotifyPermission();
+    setExamNotify(result === 'granted');
+    setNotifyBlocked(result === 'denied');
+  };
+
+  const notifyHint = !isNotificationSupported()
+    ? EXAM_NOTIFY_SETTINGS.hintUnsupported
+    : notifyBlocked
+      ? EXAM_NOTIFY_SETTINGS.hintDenied
+      : examNotify
+        ? EXAM_NOTIFY_SETTINGS.hintOn
+        : EXAM_NOTIFY_SETTINGS.hintOff;
 
   useEffect(() => {
     if (!open) return;
@@ -60,6 +96,23 @@ export default function SettingsDialog({ open, onClose, onFeedback }: SettingsDi
               <small>{soundOn ? VOICE.soundOnHint : VOICE.soundOffHint}</small>
             </span>
             <span className={`settings-toggle ${soundOn ? 'on' : ''}`} aria-hidden="true"><span /></span>
+          </button>
+        </div>
+
+        <div className="settings-section" aria-label="Reminders">
+          <h3>Reminders</h3>
+          <button
+            className="settings-row"
+            onClick={toggleExamNotify}
+            aria-pressed={examNotify}
+            disabled={!isNotificationSupported()}
+          >
+            <span className="settings-row-icon" aria-hidden="true"><BellRing size={17} /></span>
+            <span className="settings-row-copy">
+              <strong>{EXAM_NOTIFY_SETTINGS.title}</strong>
+              <small>{notifyHint}</small>
+            </span>
+            <span className={`settings-toggle ${examNotify ? 'on' : ''}`} aria-hidden="true"><span /></span>
           </button>
         </div>
 

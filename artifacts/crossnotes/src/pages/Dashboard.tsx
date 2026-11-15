@@ -8,6 +8,7 @@ import { getPotion } from '@/data/potions';
 import PotionIcon from '@/components/PotionIcon';
 import { useStaticSubjects } from '@/hooks/useContent';
 import { useStudyReminder } from '@/hooks/useStudyReminder';
+import { useExamNotify } from '@/hooks/useExamNotify';
 import { useHead, useBreadcrumb } from '@/hooks/useSeo';
 import { isNotificationSupported, getReminderPreference, requestReminderPermission } from '@/lib/notifications';
 import { googleAvatarUrl } from '@/lib/utils';
@@ -54,6 +55,7 @@ export default function Dashboard() {
   const studiedToday = isToday(profile?.lastStudied);
 
   useStudyReminder(studiedToday);
+  useExamNotify();
   const [bannerDismissed, setBannerDismissed] = useState(() => {
     try { return localStorage.getItem('cn-reminder-banner-dismissed') === 'true'; } catch { return false; }
   });

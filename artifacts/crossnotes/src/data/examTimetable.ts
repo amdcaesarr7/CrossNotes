@@ -181,3 +181,21 @@ export function examStartIST(entry: ExamEntry): Date {
     Date.UTC(year, month - 1, day, h, m, 0, 0) - istOffsetMs;
   return new Date(utcMs);
 }
+
+// Keeps core subjects plus the language papers the student picked in onboarding.
+export function filterEntries(entries: ExamEntry[], firstLang: string, secondLang: string): ExamEntry[] {
+  return entries.filter(entry => {
+    // Core subjects (not language-specific) always shown
+    if (!entry.firstLangOptions && !entry.secondLangOptions) return true;
+
+    const matchesFirst =
+      entry.firstLangOptions && entry.firstLangOptions.includes(firstLang);
+    const matchesSecond =
+      entry.secondLangOptions && secondLang && secondLang !== 'None' &&
+      entry.secondLangOptions.includes(secondLang);
+
+    if (entry.firstLangOptions && !entry.secondLangOptions) return !!matchesFirst;
+    if (entry.secondLangOptions && !entry.firstLangOptions) return !!matchesSecond;
+    return !!(matchesFirst || matchesSecond);
+  });
+}

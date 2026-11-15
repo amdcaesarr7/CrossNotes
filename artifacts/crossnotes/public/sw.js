@@ -165,8 +165,12 @@ self.addEventListener('fetch', (event) => {
 // project crossnotes-6767, region asia-south1) for guaranteed server-side
 // delivery even when the app has never been opened that day.
 
-const REMINDER_TITLE = 'Time to study 📚';
-const REMINDER_BODY = 'Mew says: keep your streak alive 🔥 A few minutes now keeps you on track.';
+// Mew's Hinglish lines (ASCII only). Keep in sync in spirit with src/lib/mewNotifyLines.ts.
+const REMINDER_LINES = [
+  ['Mew yaad dila rahi hai (^_^)', 'Yaarr aaj padhayi hui kya? Sirf 2 minute ka kaam hai, streak ro padegi warna.'],
+  ['Aaj ka irada kya hai? (o_o)', 'Padhne ka irada hai ya nahi hai, bolo na. Mew pura din wait kar rahi hai.'],
+  ['Mew ki chhoti si request', 'Notes khol lo, bas khol lo. Baaki ka kaam apne aap ho jayega (>_<)'],
+];
 
 function todayKey(d = new Date()) {
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -189,8 +193,9 @@ async function maybeFireReminder() {
     target.setHours(h || 0, m || 0, 0, 0);
     if (now.getTime() < target.getTime()) return; // not time yet
 
-    await self.registration.showNotification(REMINDER_TITLE, {
-      body: REMINDER_BODY,
+    const line = REMINDER_LINES[Math.floor(Math.random() * REMINDER_LINES.length)];
+    await self.registration.showNotification(line[0], {
+      body: line[1],
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
       tag: REMINDER_TAG, // same tag de-dupes against the in-page reminder

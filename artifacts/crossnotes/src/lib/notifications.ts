@@ -8,6 +8,8 @@
  * implementation.
  */
 
+import { pickMewLine } from './mewNotifyLines';
+
 const REMINDER_HOUR = 18; // 6pm local time
 const PREF_KEY = 'cn-notify-enabled';
 const SHOWN_KEY_PREFIX = 'cn-reminder-shown-';
@@ -76,6 +78,33 @@ function todayKey(): string {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 
+/**
+ * Shows a notification through the service worker when one is registered
+ * (required on Android Chrome, where `new Notification()` throws), falling
+ * back to the page constructor on desktop. Tapping it opens `url`.
+ */
+export async function showMewNotice(opts: { title: string; body: string; tag: string; url?: string }): Promise<boolean> {
+  if (!isNotificationSupported() || Notification.permission !== 'granted') return false;
+  const options = {
+    body: opts.body,
+    tag: opts.tag,
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    data: { url: opts.url ?? '/' },
+  };
+  try {
+    const registration = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+    if (registration) {
+      await registration.showNotification(opts.title, options);
+      return true;
+    }
+    new Notification(opts.title, options);
+    return true;
+  } catch {
+    return false; // best-effort only
+  }
+}
+
 /** Fires a single evening streak reminder per day while the app remains open. */
 export function maybeShowStudyReminder(studiedToday: boolean) {
   if (!isNotificationSupported()) return;
@@ -92,14 +121,8 @@ export function maybeShowStudyReminder(studiedToday: boolean) {
     /* if storage is unavailable, proceed anyway — this is non-critical */
   }
 
-  try {
-    new Notification('Mew is protecting your streak.', {
-      body: "It is getting late and today’s study session is still theoretical. Two minutes counts.",
-      tag: 'cn-streak-reminder',
-    });
-  } catch {
-    /* browser notifications are best-effort only */
-  }
+  const line = pickMewLine('streak');
+  void showMewNotice({ title: line.title, body: line.body, tag: 'cn-streak-reminder' });
 }
 
 /**
@@ -119,22 +142,6 @@ export function maybeShowMewAwayNotification(reason: MewNudgeReason) {
     /* a notification without cooldown is still preferable to breaking the app */
   }
 
-  const copy = reason === 'long-absence'
-    ? {
-        title: 'Mew noticed a suspiciously long break.',
-        body: 'No drama. Pick one tiny chapter and make your future self less dramatic.',
-      }
-    : {
-        title: 'Mew noticed CrossNotes went quiet.',
-        body: 'If that was a scroll detour, your notes are bravely waiting where you left them.',
-      };
-
-  try {
-    new Notification(copy.title, {
-      body: copy.body,
-      tag: `cn-mew-${reason}`,
-    });
-  } catch {
-    /* browser notifications are best-effort only */
-  }
+  const line = pickMewLine(reason === 'long-absence' ? 'long-absence' : 'social-detour');
+  void showMewNotice({ title: line.title, body: line.body, tag: `cn-mew-${reason}` });
 }

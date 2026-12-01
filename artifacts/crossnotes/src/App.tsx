@@ -11,7 +11,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import AuthStartupGate from '@/components/AuthStartupGate';
 import FirstUseTour from '@/components/FirstUseTour';
 import InstallSoftPrompt from '@/components/InstallSoftPrompt';
-import MewStudyBuddy from '@/components/MewStudyBuddy';
+// MASCOT DISABLED (see RESTORE_MASCOT.md): import MewStudyBuddy from '@/components/MewStudyBuddy';
 import OfflineNotice from '@/components/OfflineNotice';
 import { Toaster } from 'sonner';
 
@@ -70,7 +70,7 @@ export default function App() {
                   </Suspense>
                   <FirstUseTour />
                   <InstallSoftPrompt />
-                  <MewStudyBuddy />
+                  {/* MASCOT DISABLED (see RESTORE_MASCOT.md): <MewStudyBuddy /> */}
                   <OfflineNotice />
                   <Toaster richColors position="top-center" />
                 </AuthStartupGate>

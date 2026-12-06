@@ -1,0 +1,18 @@
+{
+  "subsections": {
+    "subsec1": {
+      "title": "Practical Journal",
+      "emoji": "📒",
+      "entries": [
+        {
+          "id": "science-practical-journal",
+          "title": "Science Practical Journal (Complete, Solved)",
+          "kind": "study_asset",
+          "medium": "English",
+          "sourceUrl": "/vault/study-assets/science/Science-Practical-Journal.pdf",
+          "status": "verified"
+        }
+      ]
+    }
+  }
+}

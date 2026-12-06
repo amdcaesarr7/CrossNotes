@@ -185,20 +185,7 @@
         }
       ]
     },
-    "subsec4": {
-      "title": "Science Practical",
-      "emoji": "\ud83e\uddea",
-      "entries": [
-        {
-          "id": "science-1-sa-science-practical-journal",
-          "title": "Science Practical Journal (Complete, Solved)",
-          "kind": "study_asset",
-          "medium": "English",
-          "sourceUrl": "/vault/study-assets/science/Science-Practical-Journal.pdf",
-          "status": "verified"
-        }
-      ]
-    },
+    "subsec4": {},
     "subsec5": {}
   }
 }

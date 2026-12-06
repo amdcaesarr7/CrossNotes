@@ -16,6 +16,13 @@ export const GENERAL_SHELF: VaultShelfMeta = {
 
 export const SPECIAL_SHELVES: VaultShelfMeta[] = [
   {
+    slug: 'science-practical',
+    name: 'Science Practical',
+    emoji: '🧪',
+    color: 'science',
+    description: 'Solved practical journal for Physics, Chemistry and Biology',
+  },
+  {
     slug: 'scout-and-guide',
     name: 'Scout & Guide',
     emoji: '⚜️',

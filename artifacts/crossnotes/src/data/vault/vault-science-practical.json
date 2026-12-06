@@ -13,6 +13,210 @@
           "status": "verified"
         }
       ]
+    },
+    "subsec2": {
+      "title": "Science-I Practical Videos (Physics & Chemistry)",
+      "emoji": "▶️",
+      "entries": [
+        {
+          "id": "sp1-video-1",
+          "title": "Practical 1: Identify chloride, bromide and iodide ions",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+1+Identify+chloride%2C+bromide+and+iodide+ions",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-2",
+          "title": "Practical 2: Identify the type of reaction (Mg, Zn, lead nitrate)",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+2+Identify+the+type+of+reaction+%28Mg%2C+Zn%2C+lead+nitrate%29",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-3",
+          "title": "Practical 3: Classify reactions: combination, displacement, decomposition, double displacement",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+3+Classify+reactions%3A+combination%2C+displacement%2C+decomposition%2C+double+displacement",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-4",
+          "title": "Practical 4: Magnetic field due to current in a coil",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+4+Magnetic+field+due+to+current+in+a+coil",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-5",
+          "title": "Practical 5: Effect of heat on ice (graph)",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+5+Effect+of+heat+on+ice+%28graph%29",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-6",
+          "title": "Practical 6: Natural cooling of hot water (graph)",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+6+Natural+cooling+of+hot+water+%28graph%29",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-7",
+          "title": "Practical 7: Anomalous behaviour of water (Hope's apparatus)",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+7+Anomalous+behaviour+of+water+%28Hope%27s+apparatus%29",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-8",
+          "title": "Practical 8: Laws of refraction of light (glass slab)",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+8+Laws+of+refraction+of+light+%28glass+slab%29",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-9",
+          "title": "Practical 9: Path of light through a glass prism",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+9+Path+of+light+through+a+glass+prism",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-10",
+          "title": "Practical 10: Focal length of a convex lens",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+10+Focal+length+of+a+convex+lens",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-11",
+          "title": "Practical 11: Reactivity of metals Zn, Fe, Cu, Al with salt solutions",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+11+Reactivity+of+metals+Zn%2C+Fe%2C+Cu%2C+Al+with+salt+solutions",
+          "status": "unverified"
+        },
+        {
+          "id": "sp1-video-12",
+          "title": "Practical 12: Oxidation and addition reactions of carbon compounds",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+practical+12+Oxidation+and+addition+reactions+of+carbon+compounds",
+          "status": "unverified"
+        }
+      ]
+    },
+    "subsec3": {
+      "title": "Science-II Practical Videos (Biology)",
+      "emoji": "🎬",
+      "entries": [
+        {
+          "id": "sp2-video-1",
+          "title": "Practical 1: Study mitosis and meiosis",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+1+Study+mitosis+and+meiosis",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-2",
+          "title": "Practical 2: Binary fission in Amoeba and budding in Hydra",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+2+Binary+fission+in+Amoeba+and+budding+in+Hydra",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-3",
+          "title": "Practical 3: Reproductive system of Hibiscus flower",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+3+Reproductive+system+of+Hibiscus+flower",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-4",
+          "title": "Practical 4: Human reproductive systems",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+4+Human+reproductive+systems",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-5",
+          "title": "Practical 5: Comparative study of ecosystems",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+5+Comparative+study+of+ecosystems",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-6",
+          "title": "Practical 6: Non-chordate animals: earthworm and cockroach",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+6+Non-chordate+animals%3A+earthworm+and+cockroach",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-7",
+          "title": "Practical 7: Chordate animals: fish and pigeon",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+7+Chordate+animals%3A+fish+and+pigeon",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-8",
+          "title": "Practical 8: Properties of acetic (ethanoic) acid",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+8+Properties+of+acetic+%28ethanoic%29+acid",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-9",
+          "title": "Practical 9: Industrially useful microbes",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+9+Industrially+useful+microbes",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-10",
+          "title": "Practical 10: Microbes in agriculture: Nostoc, Anabaena, Azotobacter",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+10+Microbes+in+agriculture%3A+Nostoc%2C+Anabaena%2C+Azotobacter",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-11",
+          "title": "Practical 11: Disaster management building survey",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+11+Disaster+management+building+survey",
+          "status": "unverified"
+        },
+        {
+          "id": "sp2-video-12",
+          "title": "Practical 12: Carbon dioxide evolved in respiration",
+          "kind": "open_resource",
+          "medium": "English",
+          "sourceUrl": "https://www.youtube.com/results?search_query=Maharashtra+Board+SSC+class+10+science+2+biology+practical+12+Carbon+dioxide+evolved+in+respiration",
+          "status": "unverified"
+        }
+      ]
     }
   }
 }

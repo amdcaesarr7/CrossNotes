@@ -7,7 +7,7 @@
         {
           "id": "lastmintpdf",
           "title": "Last Mint PDF",
-          "kind": "imp pdf",
+          "kind": "study_asset",
           "medium": "Goeg",
           "license": "CrossNotes",
           "sourceUrl": "/vault/Geography/lastmint.pdf",

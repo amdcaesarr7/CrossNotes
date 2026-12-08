@@ -52,7 +52,7 @@ export default function VaultEntryRow({
   slug: string;
   onOpenSecure?: (entry: VaultEntry) => void;
 }) {
-  const { icon: Icon, label } = KIND_META[entry.kind];
+  const { icon: Icon, label } = KIND_META[entry.kind] ?? KIND_META.study_asset;
   const goesToChapter = !!entry.linkedChapterId;
   const savable = !goesToChapter && isOfflineSavable(entry.sourceUrl);
 

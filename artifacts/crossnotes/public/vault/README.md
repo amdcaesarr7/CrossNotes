@@ -8,7 +8,6 @@ public/vault/
   papers/<subject-slug>/<file>.pdf        e.g. papers/geography/2023-july-en.pdf
   study-assets/<subject-slug>/<file>.pdf  e.g. study-assets/geography/formula-sheet.pdf
   study-assets/general/<file>.pdf         cross-subject assets not tied to one subject
-  sup secret/<file>.pdf                   PIN-gated collection (casual UI lock only)
 ```
 
 Then reference the same path as `sourceUrl` in the matching
@@ -23,10 +22,14 @@ should stay as external URLs in `sourceUrl` instead — don't put those PDFs
 here, the Vault only mirrors content Sunny is allowed to host directly
 (past papers already reproduced/OCR'd, and Sunny's own study assets).
 
-The `sup secret/` files are listed in `vault-super-secret-stuffs-inside.json`.
-That shelf asks for a PIN in the UI, but these static files remain publicly
-accessible by URL; use server-side authorization and private storage if actual
-access control is required.
+The protected shelf (`super-secret-stuffs-inside`) is NOT served from this folder.
+Its PDFs live in `artifacts/crossnotes/protected/secret/`, outside `public/`, and are
+delivered only by `api/vault-file.mjs` (Firebase sign-in + server-checked PIN, per-user
+watermark, opaque ids). Entries use `"sourceUrl": "secure:<id>"`; to add a file, put the PDF
+in `protected/secret/`, add its id to the `FILES` map in `api/vault-file.mjs`, and add the entry
+to `vault-super-secret-stuffs-inside.json`. Required Vercel env var: `VAULT_PIN`.
+Optional: `VAULT_ALLOWED_EMAILS` (comma-separated), `VAULT_ALLOWED_ORIGIN`.
+Keep the GitHub repo private, or the protected PDFs remain downloadable from the repo itself.
 
 Two placeholder entries in `vault-geography.json` and `vault-general.json`
 point at files that don't exist yet in this folder — drop the real PDFs in

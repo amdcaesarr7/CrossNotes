@@ -1,8 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react';
 import { useParams } from 'wouter';
 import { Link } from 'wouter';
 import { LockKeyhole } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { checkVaultAccess, fetchSecurePdf, secureId, SecureVaultError } from '@/lib/secureVault';
+import type { VaultEntry } from '@/types/vault';
 import { useStaticSubject } from '@/hooks/useContent';
 import { useVaultSubsections } from '@/hooks/useVault';
 import { useHead, useBreadcrumb } from '@/hooks/useSeo';
@@ -12,14 +15,25 @@ import BottomNav from '@/components/BottomNav';
 import VaultEntryRow from '@/components/VaultEntryRow';
 import '../crossnotes.css';
 
+const SecurePdfViewer = lazy(() => import('@/components/SecurePdfViewer'));
+
 export default function VaultSubject() {
   const { isDark } = useTheme();
   const params = useParams<{ slug: string }>();
   const slug = params.slug || '';
   const isSecretShelf = slug === 'super-secret-stuffs-inside';
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const { user, signInWithGoogle } = useAuth();
+  // The PIN is verified by the server. It lives in memory only and is sent with
+  // each protected request; nothing about it is stored or shipped in the bundle.
+  const [unlockedPin, setUnlockedPin] = useState<string | null>(null);
+  const isUnlocked = unlockedPin !== null;
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const [openError, setOpenError] = useState('');
+  const [viewer, setViewer] = useState<{ title: string; data: Uint8Array } | null>(null);
+  const closeViewer = useCallback(() => setViewer(null), []);
 
   const isGeneral = slug === 'general';
   const subject = useStaticSubject(slug);
@@ -55,16 +69,38 @@ export default function VaultSubject() {
   const colorKey = meta.color || 'gold';
   const totalEntries = subsections.reduce((n, s) => n + (s.entries?.length ?? 0), 0);
 
-  function handlePinSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handlePinSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pin === '9568') {
-      setIsUnlocked(true);
+    if (!user || checking) return;
+    setChecking(true);
+    try {
+      const token = await user.getIdToken();
+      await checkVaultAccess(token, pin);
+      setUnlockedPin(pin);
       setPin('');
       setPinError('');
-      return;
+    } catch (error) {
+      setPin('');
+      setPinError(error instanceof SecureVaultError ? error.message : 'The vault could not be reached. Try again.');
+    } finally {
+      setChecking(false);
     }
-    setPin('');
-    setPinError('That PIN did not match. Try again.');
+  }
+
+  async function openSecure(entry: VaultEntry) {
+    if (!user || unlockedPin === null || opening) return;
+    setOpening(true);
+    setOpenError('');
+    try {
+      const token = await user.getIdToken();
+      const data = await fetchSecurePdf(token, unlockedPin, secureId(entry.sourceUrl));
+      setViewer({ title: entry.title, data });
+    } catch (error) {
+      if (error instanceof SecureVaultError && (error.status === 401 || error.status === 403)) setUnlockedPin(null);
+      setOpenError(error instanceof SecureVaultError ? error.message : 'The file could not be opened. Try again.');
+    } finally {
+      setOpening(false);
+    }
   }
 
   if (isSecretShelf && !isUnlocked) {
@@ -82,6 +118,13 @@ export default function VaultSubject() {
               <h1 className="font-display font-black text-xl" style={{ color: 'var(--text)' }}>Enter the four-digit PIN</h1>
               <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>Unlock this collection of extra study PDFs.</p>
             </div>
+            {!user ? (
+              <>
+                <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Sign in first. This shelf is only for signed-in learners.</p>
+                <button className="clay-btn" type="button" onClick={() => void signInWithGoogle()}>Sign in with Google</button>
+              </>
+            ) : (
+              <>
             <label className="sr-only" htmlFor="secret-vault-pin">Four-digit PIN</label>
             <input
               id="secret-vault-pin"
@@ -102,9 +145,11 @@ export default function VaultSubject() {
               required
             />
             {pinError && <p id="secret-vault-pin-error" className="text-sm text-red-600" role="alert">{pinError}</p>}
-            <button className="clay-btn" type="submit" disabled={pin.length !== 4}>Unlock</button>
+            <button className="clay-btn" type="submit" disabled={pin.length !== 4 || checking}>{checking ? 'Checking...' : 'Unlock'}</button>
+              </>
+            )}
             <p className="text-xs max-w-sm" style={{ color: 'var(--text-muted)' }}>
-              This is a casual screen lock only; the PDFs are not protected from direct access.
+              These files open only inside the secure viewer. Sharing or leaking them can be traced to your account.
             </p>
           </form>
         </main>
@@ -132,6 +177,9 @@ export default function VaultSubject() {
           </div>
         </div>
 
+        {openError && <p className="text-sm text-red-600" role="alert">{openError}</p>}
+        {opening && <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Opening securely...</p>}
+
         {loading ? (
           <div className="flex flex-col gap-3">
             {[1, 2, 3].map(i => <div key={i} className="h-20 rounded-2xl animate-pulse" style={{ background: 'var(--bg-card-2)' }} />)}
@@ -150,7 +198,7 @@ export default function VaultSubject() {
               <h2 className="section-header mb-3">{sub.emoji ? `${sub.emoji} ` : ''}{sub.title}</h2>
               <div className="flex flex-col gap-3">
                 {sub.entries!.map(entry => (
-                  <VaultEntryRow key={entry.id} entry={entry} slug={slug} />
+                  <VaultEntryRow key={entry.id} entry={entry} slug={slug} onOpenSecure={openSecure} />
                 ))}
               </div>
             </section>
@@ -158,6 +206,16 @@ export default function VaultSubject() {
         )}
       </main>
 
+      {viewer && user && (
+        <Suspense fallback={null}>
+          <SecurePdfViewer
+            title={viewer.title}
+            data={viewer.data}
+            watermark={`${user.email ?? user.displayName ?? 'learner'}  ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`}
+            onClose={closeViewer}
+          />
+        </Suspense>
+      )}
       <BottomNav />
     </div>
   );

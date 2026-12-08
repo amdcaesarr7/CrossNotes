@@ -40,3 +40,19 @@ export async function removeVaultFile(url: string): Promise<void> {
   const cache = await caches.open(VAULT_CACHE);
   await cache.delete(url);
 }
+
+/** Removes any copy of the formerly public secret-shelf files that a device saved offline. */
+export async function purgeLegacySecretFiles(): Promise<void> {
+  if (!supported) return;
+  try {
+    const cache = await caches.open(VAULT_CACHE);
+    const requests = await cache.keys();
+    await Promise.all(
+      requests
+        .filter((request) => decodeURIComponent(new URL(request.url).pathname).startsWith('/vault/sup secret/'))
+        .map((request) => cache.delete(request)),
+    );
+  } catch {
+    /* best effort */
+  }
+}

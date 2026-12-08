@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { VaultEntry } from '@/types/vault';
 import { isOfflineSavable } from '@/lib/offlineVault';
 import VaultOfflineButton from '@/components/VaultOfflineButton';
+import { isSecureSource } from '@/lib/secureVault';
 
 const KIND_META: Record<VaultEntry['kind'], { icon: typeof FileText; label: string }> = {
   past_paper:    { icon: FileText,   label: 'Past Paper' },
@@ -42,7 +43,15 @@ function setLastOpened(entryId: string, slug: string) {
  *  .chapter-row (badge row + tappable card) without pulling in any of the
  *  progress/quiz logic that ChapterRow carries — Vault entries are simple
  *  links, not tracked chapter content. */
-export default function VaultEntryRow({ entry, slug }: { entry: VaultEntry; slug: string }) {
+export default function VaultEntryRow({
+  entry,
+  slug,
+  onOpenSecure,
+}: {
+  entry: VaultEntry;
+  slug: string;
+  onOpenSecure?: (entry: VaultEntry) => void;
+}) {
   const { icon: Icon, label } = KIND_META[entry.kind];
   const goesToChapter = !!entry.linkedChapterId;
   const savable = !goesToChapter && isOfflineSavable(entry.sourceUrl);
@@ -104,6 +113,22 @@ export default function VaultEntryRow({ entry, slug }: { entry: VaultEntry; slug
 
   if (goesToChapter) {
     return <Link href={`/notes/${slug}/${entry.linkedChapterId}`} aria-label={`Open notes: ${entry.title}`}>{inner}</Link>;
+  }
+
+  if (isSecureSource(entry.sourceUrl)) {
+    return (
+      <button
+        type="button"
+        className="w-full text-left"
+        aria-label={`Open ${entry.title} in the secure viewer`}
+        onClick={() => {
+          setLastOpened(entry.id, slug);
+          onOpenSecure?.(entry);
+        }}
+      >
+        {inner}
+      </button>
+    );
   }
 
   if (isLocalDownload(entry.sourceUrl)) {

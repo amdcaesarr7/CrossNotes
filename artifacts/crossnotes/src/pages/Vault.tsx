@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useStaticSubjects } from '@/hooks/useContent';
 import { loadVisibleSubsections } from '@/hooks/useVault';
+import { purgeLegacySecretFiles } from '@/lib/offlineVault';
 import { useHead, useBreadcrumb, getVaultMeta } from '@/hooks/useSeo';
 import { GENERAL_SHELF, SPECIAL_SHELVES } from '@/data/vault/meta';
 import AppHeader from '@/components/AppHeader';
@@ -14,6 +15,10 @@ export default function Vault() {
   const { isDark } = useTheme();
   const subjects = useStaticSubjects();
   const [shelvesWithContent, setShelvesWithContent] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    void purgeLegacySecretFiles();
+  }, []);
 
   useHead(getVaultMeta());
   useBreadcrumb([

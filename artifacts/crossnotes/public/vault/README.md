@@ -23,13 +23,16 @@ here, the Vault only mirrors content Sunny is allowed to host directly
 (past papers already reproduced/OCR'd, and Sunny's own study assets).
 
 The protected shelf (`super-secret-stuffs-inside`) is NOT served from this folder.
-Its PDFs live in `artifacts/crossnotes/protected/secret/`, outside `public/`, and are
+Its PDFs live in `artifacts/crossnotes/protected/secret/` as encrypted `.pdf.enc` files, outside `public/`, and are
 delivered only by `api/vault-file.mjs` (Firebase sign-in + server-checked PIN, per-user
 watermark, opaque ids). Entries use `"sourceUrl": "secure:<id>"`; to add a file, put the PDF
-in `protected/secret/`, add its id to the `FILES` map in `api/vault-file.mjs`, and add the entry
-to `vault-super-secret-stuffs-inside.json`. Required Vercel env var: `VAULT_PIN`.
+encrypt it with `VAULT_KEY=<key> node scripts/vault-encrypt.mjs <id> <file.pdf>` (writes
+`protected/secret/<id>.pdf.enc`; never commit the plain PDF), add the id to `FILE_IDS` in
+`api/vault-file.mjs`, and add the entry to `vault-super-secret-stuffs-inside.json`.
+Required Vercel env vars: `VAULT_PIN`, `VAULT_KEY` (64 hex chars).
 Optional: `VAULT_ALLOWED_EMAILS` (comma-separated), `VAULT_ALLOWED_ORIGIN`.
-Keep the GitHub repo private, or the protected PDFs remain downloadable from the repo itself.
+Files are ciphertext at rest, so a public repo does not expose new uploads. Older plaintext
+copies remain in git history until it is purged.
 
 Two placeholder entries in `vault-geography.json` and `vault-general.json`
 point at files that don't exist yet in this folder — drop the real PDFs in

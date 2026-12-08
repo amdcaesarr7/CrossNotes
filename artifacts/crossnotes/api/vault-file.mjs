@@ -8,7 +8,8 @@ import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib';
 // - POST only, so a file can never be opened from a plain link or an <a href>.
 // - Requires a valid Firebase ID token (verified locally against Google's public keys).
 // - Requires the vault PIN, checked here on the server (env VAULT_PIN). Fails closed if unset.
-// - Files live in /protected/secret, outside public/, and are addressed by opaque id only.
+// - Files live in /protected/secret as AES-256-GCM ciphertext (key in env VAULT_KEY), outside public/,
+//   and are addressed by opaque id only.
 // - Every response is stamped per user so a leaked copy can be traced.
 // - Bytes are delivered in parts below the 4.5 MB Vercel response limit.
 
@@ -22,17 +23,17 @@ const MAX_PIN_FAILURES = 5;
 const STAMP_CACHE_TTL_MS = 3 * 60 * 1000;
 const STAMP_CACHE_MAX = 3;
 
-const FILES = {
-  'secret-english-2026': '21 English (Eng) 2026.pdf',
-  'secret-geography-2026': '21 Geography 2026.pdf',
-  'secret-history-2026': '21 History 2026.pdf',
-  'secret-marathi-2026': '21 Marathi (Eng) 2026.pdf',
-  'secret-maths-1-2026': '21 Maths-1 2026.pdf',
-  'secret-maths-2-2026': '21 Maths-2 2026.pdf',
-  'secret-science-1-2026': '21 Science-1 2026.pdf',
-  'secret-science-2-2026': '21 Science-2 2026.pdf',
-  'secret-english-writing-skills': 'SSC ALL ENGLISH WRITING SKILLS.pdf',
-};
+const FILE_IDS = new Set([
+  'secret-english-2026',
+  'secret-geography-2026',
+  'secret-history-2026',
+  'secret-marathi-2026',
+  'secret-maths-1-2026',
+  'secret-maths-2-2026',
+  'secret-science-1-2026',
+  'secret-science-2-2026',
+  'secret-english-writing-skills',
+]);
 
 const hits = new Map();
 const pinFailures = new Map();
@@ -131,6 +132,16 @@ function allowedUser(claims) {
   return typeof claims.email === 'string' && claims.email_verified === true && list.includes(claims.email.toLowerCase());
 }
 
+// Files at rest are AES-256-GCM ciphertext: "CNV1" | iv(12) | tag(16) | data. The id is the AAD.
+function decryptFile(blob, id) {
+  const key = Buffer.from(text(process.env.VAULT_KEY), 'hex');
+  if (blob.subarray(0, 4).toString() !== 'CNV1') throw new Error('Unknown vault file format.');
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, blob.subarray(4, 16));
+  decipher.setAAD(Buffer.from(id));
+  decipher.setAuthTag(blob.subarray(16, 32));
+  return Buffer.concat([decipher.update(blob.subarray(32)), decipher.final()]);
+}
+
 function ascii(value) {
   return String(value).replace(/[^\x20-\x7E]/g, '?').slice(0, 60);
 }
@@ -141,8 +152,8 @@ async function stampedPdf(claims, id) {
   const cached = stampCache.get(cacheKey);
   if (cached && Date.now() - cached.at < STAMP_CACHE_TTL_MS) return cached;
 
-  const file = path.join(process.cwd(), 'protected', 'secret', FILES[id]);
-  const source = await fs.readFile(file);
+  const file = path.join(process.cwd(), 'protected', 'secret', `${id}.pdf.enc`);
+  const source = decryptFile(await fs.readFile(file), id);
   const doc = await PDFDocument.load(source, { ignoreEncryption: true, updateMetadata: false });
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const who = ascii(claims.email || claims.name || 'learner');
@@ -197,8 +208,8 @@ export default async function handler(request, response) {
     return fail(response, 405, 'Method not allowed.');
   }
   if (!sameOrigin(request)) return fail(response, 403, 'This request origin is not allowed.');
-  if (!text(process.env.VAULT_PIN)) {
-    console.error('VAULT_PIN is not configured; refusing vault requests.');
+  if (!text(process.env.VAULT_PIN) || !/^[0-9a-f]{64}$/i.test(text(process.env.VAULT_KEY))) {
+    console.error('VAULT_PIN or VAULT_KEY is not configured; refusing vault requests.');
     return fail(response, 503, 'The vault is temporarily unavailable.');
   }
 
@@ -224,7 +235,7 @@ export default async function handler(request, response) {
   const checkOnly = body.check === true;
   const id = text(body.id);
   const part = Number.isInteger(body.part) ? body.part : 0;
-  if (!checkOnly && (!Object.prototype.hasOwnProperty.call(FILES, id) || part < 0)) {
+  if (!checkOnly && (!FILE_IDS.has(id) || part < 0)) {
     return fail(response, 404, 'File not found.');
   }
 

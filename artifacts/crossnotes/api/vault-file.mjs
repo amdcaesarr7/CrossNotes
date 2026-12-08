@@ -152,7 +152,7 @@ async function stampedPdf(claims, id) {
   const cached = stampCache.get(cacheKey);
   if (cached && Date.now() - cached.at < STAMP_CACHE_TTL_MS) return cached;
 
-  const file = path.join(process.cwd(), 'protected', 'secret', `${id}.pdf.enc`);
+  const file = path.join(import.meta.dirname, '..', 'protected', 'secret', `${id}.pdf.enc`);
   const source = decryptFile(await fs.readFile(file), id);
   const doc = await PDFDocument.load(source, { ignoreEncryption: true, updateMetadata: false });
   const font = await doc.embedFont(StandardFonts.Helvetica);

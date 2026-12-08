@@ -84,6 +84,8 @@ export default function SecurePdfViewer({ title, data, watermark, onClose }: Pro
   const [draw, setDraw] = useState(false);
   const [tool, setTool] = useState<'pen' | 'hl'>('pen');
   const [color, setColor] = useState(COLORS[0]);
+  const [penSize, setPenSize] = useState(3);
+  const [hlSize, setHlSize] = useState(5);
   const strokesRef = useRef<Record<number, Stroke[]>>({});
   const historyRef = useRef<number[]>([]);
   const liveRef = useRef<{ page: number; stroke: Stroke } | null>(null);
@@ -123,7 +125,7 @@ export default function SecurePdfViewer({ title, data, watermark, onClose }: Pro
   function onDown(event: React.PointerEvent<HTMLCanvasElement>, page: number) {
     if (!draw) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    liveRef.current = { page, stroke: { t: tool, c: color, w: tool === 'hl' ? 0.014 : 0.0026, p: [point(event)] } };
+    liveRef.current = { page, stroke: { t: tool, c: color, w: tool === 'hl' ? hlSize * 0.0028 : penSize * 0.00087, p: [point(event)] } };
     strokesRef.current[page] = [...(strokesRef.current[page] ?? []), liveRef.current.stroke];
     repaint(page);
   }
@@ -358,6 +360,15 @@ export default function SecurePdfViewer({ title, data, watermark, onClose }: Pro
                 {COLORS.map((c) => (
                   <button key={c} type="button" aria-label={`Colour ${c}`} onClick={() => setColor(c)} style={{ width: 20, height: 20, borderRadius: 10, background: c, border: color === c ? '2px solid #fff' : '2px solid transparent', cursor: 'pointer' }} />
                 ))}
+                <input
+                  type="range"
+                  min={1}
+                  max={10}
+                  value={tool === 'hl' ? hlSize : penSize}
+                  onChange={(event) => (tool === 'hl' ? setHlSize : setPenSize)(Number(event.target.value))}
+                  aria-label={tool === 'hl' ? 'Highlighter size' : 'Pen size'}
+                  style={{ width: 70 }}
+                />
                 <button type="button" style={btn} onClick={undo} aria-label="Undo"><Undo2 size={18} /></button>
                 <button type="button" style={btn} onClick={clearAll} aria-label="Clear drawings"><Trash2 size={18} /></button>
               </>

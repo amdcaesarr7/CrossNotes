@@ -31,6 +31,7 @@ export default function VaultSubject() {
   const [pinError, setPinError] = useState('');
   const [checking, setChecking] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [busy, setBusy] = useState<{ label: string; pct: number | null } | null>(null);
   const [openError, setOpenError] = useState('');
   const [viewer, setViewer] = useState<{ title: string; data: Uint8Array } | null>(null);
   const closeViewer = useCallback(() => setViewer(null), []);
@@ -73,6 +74,7 @@ export default function VaultSubject() {
     event.preventDefault();
     if (!user || checking) return;
     setChecking(true);
+    setBusy({ label: 'Verifying your sign-in and PIN...', pct: null });
     try {
       const token = await user.getIdToken();
       await checkVaultAccess(token, pin);
@@ -84,6 +86,7 @@ export default function VaultSubject() {
       setPinError(error instanceof SecureVaultError ? error.message : 'The vault could not be reached. Try again.');
     } finally {
       setChecking(false);
+      setBusy(null);
     }
   }
 
@@ -91,15 +94,20 @@ export default function VaultSubject() {
     if (!user || unlockedPin === null || opening) return;
     setOpening(true);
     setOpenError('');
+    setBusy({ label: 'Preparing your file securely (decrypting and watermarking)...', pct: null });
     try {
       const token = await user.getIdToken();
-      const data = await fetchSecurePdf(token, unlockedPin, secureId(entry.sourceUrl));
+      const data = await fetchSecurePdf(token, unlockedPin, secureId(entry.sourceUrl), (done, total) =>
+        setBusy({ label: `Downloading part ${done} of ${total}...`, pct: done / total }),
+      );
+      setBusy({ label: 'Opening the secure viewer...', pct: 1 });
       setViewer({ title: entry.title, data });
     } catch (error) {
       if (error instanceof SecureVaultError && (error.status === 401 || error.status === 403)) setUnlockedPin(null);
       setOpenError(error instanceof SecureVaultError ? error.message : 'The file could not be opened. Try again.');
     } finally {
       setOpening(false);
+      setBusy(null);
     }
   }
 
@@ -178,7 +186,6 @@ export default function VaultSubject() {
         </div>
 
         {openError && <p className="text-sm text-red-600" role="alert">{openError}</p>}
-        {opening && <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Opening securely...</p>}
 
         {loading ? (
           <div className="flex flex-col gap-3">
@@ -206,6 +213,22 @@ export default function VaultSubject() {
         )}
       </main>
 
+      {busy && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{ position: 'fixed', inset: 0, zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(15,15,20,0.6)' }}
+        >
+          <style>{'@keyframes cn-spin{to{transform:rotate(360deg)}}@keyframes cn-slide{0%{margin-left:-40%}100%{margin-left:100%}}'}</style>
+          <div style={{ width: 'min(88vw, 340px)', padding: 20, borderRadius: 16, background: 'var(--surface, #fff)', color: 'var(--text, #111)', textAlign: 'center', boxShadow: '0 10px 40px rgba(0,0,0,0.3)' }}>
+            <div style={{ width: 34, height: 34, margin: '0 auto 12px', border: '4px solid rgba(120,120,140,0.3)', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'cn-spin 0.8s linear infinite' }} />
+            <p style={{ fontSize: 14, fontWeight: 600, margin: '0 0 12px' }}>{busy.label}</p>
+            <div style={{ height: 6, borderRadius: 3, background: 'rgba(120,120,140,0.25)', overflow: 'hidden' }}>
+              <div style={busy.pct === null ? { width: '40%', height: '100%', background: '#4f46e5', animation: 'cn-slide 1.1s ease-in-out infinite' } : { width: `${Math.round(busy.pct * 100)}%`, height: '100%', background: '#4f46e5', transition: 'width 0.2s' }} />
+            </div>
+          </div>
+        </div>
+      )}
       {viewer && user && (
         <Suspense fallback={null}>
           <SecurePdfViewer

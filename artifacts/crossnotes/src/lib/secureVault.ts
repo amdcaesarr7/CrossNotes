@@ -54,19 +54,26 @@ export async function checkVaultAccess(idToken: string, pin: string): Promise<vo
   await call(idToken, pin, { check: true });
 }
 
-async function fetchAllParts(idToken: string, pin: string, id: string): Promise<Uint8Array> {
+async function fetchAllParts(idToken: string, pin: string, id: string, onProgress?: (done: number, total: number) => void): Promise<Uint8Array> {
   const first = await call(idToken, pin, { id, part: 0 });
   const total = Number(first.headers.get('X-Vault-Parts') || '1');
   const etag = first.headers.get('X-Vault-Etag') || '';
-  const chunks: Uint8Array[] = [new Uint8Array(await first.arrayBuffer())];
+  const chunks: Uint8Array[] = new Array(total);
+  chunks[0] = new Uint8Array(await first.arrayBuffer());
+  let done = 1;
+  onProgress?.(done, total);
 
-  for (let part = 1; part < total; part += 1) {
-    const next = await call(idToken, pin, { id, part });
-    if ((next.headers.get('X-Vault-Etag') || '') !== etag) {
-      throw new SecureVaultError(409, 'The file changed while loading.');
-    }
-    chunks.push(new Uint8Array(await next.arrayBuffer()));
-  }
+  // The remaining parts download in parallel; the server prepares the file once.
+  await Promise.all(
+    Array.from({ length: Math.max(0, total - 1) }, async (_, index) => {
+      const part = index + 1;
+      const next = await call(idToken, pin, { id, part });
+      if ((next.headers.get('X-Vault-Etag') || '') !== etag) throw new SecureVaultError(409, 'The file changed while loading.');
+      chunks[part] = new Uint8Array(await next.arrayBuffer());
+      done += 1;
+      onProgress?.(done, total);
+    }),
+  );
 
   const size = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
   const merged = new Uint8Array(size);
@@ -79,11 +86,16 @@ async function fetchAllParts(idToken: string, pin: string, id: string): Promise<
 }
 
 /** Downloads a protected PDF into memory. Retries once if parts came from different stamps. */
-export async function fetchSecurePdf(idToken: string, pin: string, id: string): Promise<Uint8Array> {
+export async function fetchSecurePdf(
+  idToken: string,
+  pin: string,
+  id: string,
+  onProgress?: (done: number, total: number) => void,
+): Promise<Uint8Array> {
   try {
-    return await fetchAllParts(idToken, pin, id);
+    return await fetchAllParts(idToken, pin, id, onProgress);
   } catch (error) {
-    if (error instanceof SecureVaultError && error.status === 409) return fetchAllParts(idToken, pin, id);
+    if (error instanceof SecureVaultError && error.status === 409) return fetchAllParts(idToken, pin, id, onProgress);
     throw error;
   }
 }

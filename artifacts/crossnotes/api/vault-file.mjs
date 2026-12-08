@@ -146,12 +146,20 @@ function ascii(value) {
   return String(value).replace(/[^\x20-\x7E]/g, '?').slice(0, 60);
 }
 
-async function stampedPdf(claims, id) {
+const pendingStamps = new Map();
+
+function stampedPdf(claims, id) {
   const day = new Date().toISOString().slice(0, 10);
   const cacheKey = `${claims.sub}:${id}:${day}`;
   const cached = stampCache.get(cacheKey);
-  if (cached && Date.now() - cached.at < STAMP_CACHE_TTL_MS) return cached;
+  if (cached && Date.now() - cached.at < STAMP_CACHE_TTL_MS) return Promise.resolve(cached);
+  if (pendingStamps.has(cacheKey)) return pendingStamps.get(cacheKey);
+  const job = buildStamped(claims, id, day, cacheKey).finally(() => pendingStamps.delete(cacheKey));
+  pendingStamps.set(cacheKey, job);
+  return job;
+}
 
+async function buildStamped(claims, id, day, cacheKey) {
   const file = path.join(import.meta.dirname, '..', 'protected', 'secret', `${id}.pdf.enc`);
   const source = decryptFile(await fs.readFile(file), id);
   const doc = await PDFDocument.load(source, { ignoreEncryption: true, updateMetadata: false });

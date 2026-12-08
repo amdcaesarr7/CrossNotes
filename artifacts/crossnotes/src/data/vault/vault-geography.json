@@ -1,8 +1,23 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "MUST SEE PDF COLLECTION",
+      "emoji": "🤑",
+      "entries": [
+        {
+          "id": "lastmintpdf",
+          "title": "Last Mint PDF",
+          "kind": "imp pdf",
+          "medium": "Goeg",
+          "license": "CrossNotes",
+          "sourceUrl": "/vault/Geography/lastmint.pdf",
+          "status": "By CAES"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "geography-pp-21-geography-aug-2022-ap",
@@ -146,9 +161,9 @@
         }
       ]
     },
-    "subsec2": {
+    "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "geo-textbook-official",
@@ -161,9 +176,9 @@
         }
       ]
     },
-    "subsec3": {
+    "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "geo-diksha-population",
@@ -175,7 +190,7 @@
         }
       ]
     },
-    "subsec4": {},
-    "subsec5": {}
+    "subsec5": {},
+    "subsec6": {}
   }
 }

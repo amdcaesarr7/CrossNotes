@@ -1,8 +1,84 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "algebra-prelim-crossnotes-algebra-mock-question-paper",
+          "title": "Algebra Mock Question Paper",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/CrossNotes_Algebra_Mock_Question_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-crossnotes-algebra-answer-key",
+          "title": "Algebra Answer Key",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/CrossNotes_Algebra_Answer_Key.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-math-nov16-answers",
+          "title": "ASGT Maths Test: Answers (web page)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Tuition handout (own copy)",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/math_nov16_answers.html",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-crossnotes-algebra-analysis",
+          "title": "Algebra Analysis",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/CrossNotes_Algebra_Analysis.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-crossnotes-algebra-cheat-sheet",
+          "title": "Algebra Cheat Sheet",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/CrossNotes_Algebra_Cheat_Sheet.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-mathnov16",
+          "title": "ASGT Maths Test (Nov 2026)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Tuition handout (own copy)",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/mathnov16.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "algebra-prelim-10th-maths-1-prelim-1",
+          "title": "Maths 1 Prelim Assignment (ASGT)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Tuition handout (own copy)",
+          "sourceUrl": "/vault/Algebra-Prelim-Prep/10th%20Maths%201%20Prelim%201.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "algebra-pp-21-algebra-aug-2022-ap",
@@ -166,9 +242,9 @@
         }
       ]
     },
-    "subsec2": {
+    "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "math1-textbook-official",
@@ -181,9 +257,9 @@
         }
       ]
     },
-    "subsec3": {
+    "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "math1-diksha",
@@ -195,7 +271,6 @@
         }
       ]
     },
-    "subsec4": {},
     "subsec5": {}
   }
 }

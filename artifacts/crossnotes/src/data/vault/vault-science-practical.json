@@ -11,6 +11,14 @@
           "medium": "English",
           "sourceUrl": "/vault/study-assets/science/Science-Practical-Journal.pdf",
           "status": "verified"
+        },
+        {
+          "id": "science-practical-53-pages",
+          "title": "Science Practical Journal (53-page version)",
+          "kind": "study_asset",
+          "medium": "English",
+          "sourceUrl": "/vault/study-assets/science/Science-Practical-53-pages.pdf",
+          "status": "verified"
         }
       ]
     },

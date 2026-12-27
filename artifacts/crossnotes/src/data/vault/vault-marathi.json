@@ -1,8 +1,54 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "marathi-prelim-marathi-mock-paper",
+          "title": "Marathi Mock Paper",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Marathi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Marathi-Prelim-Prep/Marathi_Mock_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "marathi-prelim-marathi-answer-key",
+          "title": "Marathi Answer Key",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Marathi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Marathi-Prelim-Prep/Marathi_Answer_Key.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "marathi-prelim-marathi-analysis",
+          "title": "Marathi Analysis",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Marathi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Marathi-Prelim-Prep/Marathi_Analysis.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "marathi-prelim-marathi-cheat-sheet",
+          "title": "Marathi Cheat Sheet",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Marathi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Marathi-Prelim-Prep/Marathi_Cheat_Sheet.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "marathi-pp-21-marathi-feb-2026-qp",
@@ -156,10 +202,9 @@
         }
       ]
     },
-    "subsec2": {},
     "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "mar-textbook-official",
@@ -174,7 +219,7 @@
     },
     "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "mar-diksha",

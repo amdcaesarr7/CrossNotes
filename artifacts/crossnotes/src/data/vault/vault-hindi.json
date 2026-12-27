@@ -1,8 +1,54 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "hindi-prelim-crossnotes-hindi-mock-question-paper",
+          "title": "Hindi Mock Question Paper",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Hindi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Hindi-Prelim-Prep/CrossNotes_Hindi_Mock_Question_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "hindi-prelim-crossnotes-hindi-answer-key",
+          "title": "Hindi Answer Key",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Hindi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Hindi-Prelim-Prep/CrossNotes_Hindi_Answer_Key.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "hindi-prelim-crossnotes-hindi-analysis",
+          "title": "Hindi Analysis",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Hindi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Hindi-Prelim-Prep/CrossNotes_Hindi_Analysis.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "hindi-prelim-crossnotes-hindi-cheat-sheet",
+          "title": "Hindi Cheat Sheet",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "Hindi",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Hindi-Prelim-Prep/CrossNotes_Hindi_Cheat_Sheet.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "hindi-pp-21-hindi-composite-feb-2026-qp",
@@ -56,10 +102,9 @@
         }
       ]
     },
-    "subsec2": {},
     "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "hin-textbook-official",
@@ -74,7 +119,7 @@
     },
     "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "hin-diksha-grammar",

@@ -1,8 +1,44 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "history-prelim-crossnotes-history-polsci-prelim-mock-question-paper",
+          "title": "History PolSci Prelim Mock Question Paper",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/History-Prelim-Prep/CrossNotes_History_PolSci_Prelim_Mock_Question_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "history-prelim-crossnotes-history-polsci-prelim-paper-analysis",
+          "title": "History PolSci Prelim Paper Analysis",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/History-Prelim-Prep/CrossNotes_History_PolSci_Prelim_Paper_Analysis.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "history-prelim-crossnotes-important-questions-model-answers",
+          "title": "Important Questions Model Answers",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/History-Prelim-Prep/CrossNotes_Important_Questions_Model_Answers.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "history-pp-21-history-aug-2022-ap",
@@ -166,9 +202,9 @@
         }
       ]
     },
-    "subsec2": {
+    "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "his-textbook-official",
@@ -181,9 +217,9 @@
         }
       ]
     },
-    "subsec3": {
+    "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "geo-diksha-population",
@@ -195,7 +231,6 @@
         }
       ]
     },
-    "subsec4": {},
     "subsec5": {}
   }
 }

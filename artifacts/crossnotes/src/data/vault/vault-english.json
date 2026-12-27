@@ -1,8 +1,64 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "english-prelim-english-nov16-answers",
+          "title": "ASGT English Test: Answers (web page)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Tuition handout (own copy)",
+          "sourceUrl": "/vault/English-Prelim-Prep/english_nov16_answers.html",
+          "status": "verified"
+        },
+        {
+          "id": "english-prelim-crossnotes-english-analysis",
+          "title": "English Analysis",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/English-Prelim-Prep/CrossNotes_English_Analysis.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "english-prelim-engnov16",
+          "title": "ASGT English Test (Nov 2026)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Tuition handout (own copy)",
+          "sourceUrl": "/vault/English-Prelim-Prep/engnov16.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "english-prelim-crossnotes-english-grammar-sheet",
+          "title": "English Grammar Sheet",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/English-Prelim-Prep/CrossNotes_English_Grammar_Sheet.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "english-prelim-crossnotes-english-question-bank",
+          "title": "English Question Bank",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/English-Prelim-Prep/CrossNotes_English_Question_Bank.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "english-pp-21-english-aug-2022-ap",
@@ -166,9 +222,9 @@
         }
       ]
     },
-    "subsec2": {
+    "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "eng-textbook-official",
@@ -181,9 +237,9 @@
         }
       ]
     },
-    "subsec3": {
+    "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "eng-diksha",
@@ -195,9 +251,9 @@
         }
       ]
     },
-    "subsec4": {
+    "subsec5": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "eng-diksha-grammar",
@@ -208,7 +264,6 @@
           "status": "Browse Your way"
         }
       ]
-    },
-    "subsec5": {}
+    }
   }
 }

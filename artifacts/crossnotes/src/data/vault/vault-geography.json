@@ -15,6 +15,16 @@
           "status": "verified"
         },
         {
+          "id": "geography-prelim-crossnotes-geography-prelim-question-paper",
+          "title": "Geography Prelim Mock Question Paper",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Geography/CrossNotes_Geography_Prelim_Question_Paper.pdf",
+          "status": "verified"
+        },
+        {
           "id": "lastmintpdf",
           "title": "Last Mint PDF",
           "kind": "study_asset",

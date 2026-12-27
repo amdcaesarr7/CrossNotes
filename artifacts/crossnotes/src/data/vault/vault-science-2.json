@@ -1,8 +1,94 @@
 {
   "subsections": {
     "subsec1": {
+      "title": "Prelim Prep Pack",
+      "emoji": "🎯",
+      "entries": [
+        {
+          "id": "science-2-prelim-sci2-2-mock-paper",
+          "title": "Science 2: Mock Paper 1",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Sci2_2_Mock_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-sci2-3-answer-key",
+          "title": "Science 2: Answer Key (Mock 1)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Sci2_3_Answer_Key.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-science2-answer-key",
+          "title": "Science 2: Answer Key (Mock 2)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Science2_Answer_Key.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-science2-mock-paper",
+          "title": "Science 2: Mock Paper 2",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Science2_Mock_Paper.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-sci2-1-pattern-study",
+          "title": "Science 2: Pattern Study",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Sci2_1_Pattern_Study.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-sci2-4-pass-pack",
+          "title": "Science 2: Pass Pack",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Sci2_4_Pass_Pack.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-science2-5hour-sheet",
+          "title": "Science 2: 5-Hour Sheet",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Science2_5Hour_Sheet.pdf",
+          "status": "verified"
+        },
+        {
+          "id": "science-2-prelim-science2-complete-revision",
+          "title": "Science 2: Complete Revision (96 pages)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "CrossNotes prelim prep",
+          "sourceUrl": "/vault/Science-II-Prelim-Prep/Science2_Complete_Revision.pdf",
+          "status": "verified"
+        }
+      ]
+    },
+    "subsec2": {
       "title": "Past Board Papers",
-      "emoji": "\ud83d\udcc4",
+      "emoji": "📄",
       "entries": [
         {
           "id": "science-2-pp-21-science-ii-aug-2022-ap",
@@ -166,9 +252,9 @@
         }
       ]
     },
-    "subsec2": {
+    "subsec3": {
       "title": "Official Textbook",
-      "emoji": "\ud83d\udcd8",
+      "emoji": "📘",
       "entries": [
         {
           "id": "sci2-textbook-official",
@@ -181,9 +267,9 @@
         }
       ]
     },
-    "subsec3": {
+    "subsec4": {
       "title": "Open Resources (DIKSHA / NROER)",
-      "emoji": "\ud83c\udf10",
+      "emoji": "🌐",
       "entries": [
         {
           "id": "sci2-diksha",
@@ -195,7 +281,6 @@
         }
       ]
     },
-    "subsec4": {},
     "subsec5": {}
   }
 }

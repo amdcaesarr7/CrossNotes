@@ -24,7 +24,9 @@ export class SecureVaultError extends Error {
   }
 }
 
-async function call(idToken: string, pin: string, body: Record<string, unknown>): Promise<Response> {
+type Credential = { pin?: string; session?: string };
+
+async function call(idToken: string, cred: Credential, body: Record<string, unknown>): Promise<Response> {
   const response = await fetch('/api/vault-file', {
     method: 'POST',
     cache: 'no-store',
@@ -32,7 +34,8 @@ async function call(idToken: string, pin: string, body: Record<string, unknown>)
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${idToken}`,
-      'X-Vault-Pin': pin,
+      ...(cred.pin ? { 'X-Vault-Pin': cred.pin } : {}),
+      ...(cred.session ? { 'X-Vault-Session': cred.session } : {}),
     },
     body: JSON.stringify(body),
   });
@@ -49,13 +52,14 @@ async function call(idToken: string, pin: string, body: Record<string, unknown>)
   return response;
 }
 
-/** Resolves if the signed-in user and PIN are accepted by the server. */
-export async function checkVaultAccess(idToken: string, pin: string): Promise<void> {
-  await call(idToken, pin, { check: true });
+/** Checks the PIN and returns a session token that is good for about 10 minutes. */
+export async function checkVaultAccess(idToken: string, pin: string): Promise<{ session: string; expiresAt: number }> {
+  const response = await call(idToken, { pin }, { check: true });
+  return response.json();
 }
 
-async function fetchAllParts(idToken: string, pin: string, id: string, onProgress?: (done: number, total: number) => void): Promise<Uint8Array> {
-  const first = await call(idToken, pin, { id, part: 0 });
+async function fetchAllParts(idToken: string, session: string, id: string, onProgress?: (done: number, total: number) => void): Promise<Uint8Array> {
+  const first = await call(idToken, { session }, { id, part: 0 });
   const total = Number(first.headers.get('X-Vault-Parts') || '1');
   const etag = first.headers.get('X-Vault-Etag') || '';
   const chunks: Uint8Array[] = new Array(total);
@@ -67,7 +71,7 @@ async function fetchAllParts(idToken: string, pin: string, id: string, onProgres
   await Promise.all(
     Array.from({ length: Math.max(0, total - 1) }, async (_, index) => {
       const part = index + 1;
-      const next = await call(idToken, pin, { id, part });
+      const next = await call(idToken, { session }, { id, part });
       if ((next.headers.get('X-Vault-Etag') || '') !== etag) throw new SecureVaultError(409, 'The file changed while loading.');
       chunks[part] = new Uint8Array(await next.arrayBuffer());
       done += 1;
@@ -88,14 +92,14 @@ async function fetchAllParts(idToken: string, pin: string, id: string, onProgres
 /** Downloads a protected PDF into memory. Retries once if parts came from different stamps. */
 export async function fetchSecurePdf(
   idToken: string,
-  pin: string,
+  session: string,
   id: string,
   onProgress?: (done: number, total: number) => void,
 ): Promise<Uint8Array> {
   try {
-    return await fetchAllParts(idToken, pin, id, onProgress);
+    return await fetchAllParts(idToken, session, id, onProgress);
   } catch (error) {
-    if (error instanceof SecureVaultError && error.status === 409) return fetchAllParts(idToken, pin, id, onProgress);
+    if (error instanceof SecureVaultError && error.status === 409) return fetchAllParts(idToken, session, id, onProgress);
     throw error;
   }
 }

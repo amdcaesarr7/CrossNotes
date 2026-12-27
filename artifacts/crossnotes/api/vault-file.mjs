@@ -20,6 +20,7 @@ const WINDOW_MS = 10 * 60 * 1000;
 const MAX_STARTS_PER_WINDOW = 24;
 const MAX_PARTS_PER_WINDOW = 240;
 const MAX_PIN_FAILURES = 5;
+const SESSION_MS = 10 * 60 * 1000;
 const STAMP_CACHE_TTL_MS = 3 * 60 * 1000;
 const STAMP_CACHE_MAX = 3;
 
@@ -121,6 +122,26 @@ function pinMatches(candidate) {
   const a = crypto.createHash('sha256').update(candidate).digest();
   const b = crypto.createHash('sha256').update(expected).digest();
   return crypto.timingSafeEqual(a, b);
+}
+
+// A short-lived session token, so the PIN is asked once per 10 minutes. It is bound to the
+// user id and signed with a key derived from VAULT_KEY; it is useless for any other user.
+function sessionSignature(uid, exp) {
+  const secret = crypto.createHmac('sha256', Buffer.from(text(process.env.VAULT_KEY), 'hex')).update('vault-session-v1').digest();
+  return crypto.createHmac('sha256', secret).update(`${uid}.${exp}`).digest('base64url');
+}
+
+function signSession(uid, exp) {
+  return `${exp}.${sessionSignature(uid, exp)}`;
+}
+
+function validSession(token, uid) {
+  const [expText, signature] = token.split('.');
+  const exp = Number(expText);
+  if (!signature || !Number.isFinite(exp) || exp <= Date.now()) return false;
+  const expected = Buffer.from(sessionSignature(uid, exp));
+  const actual = Buffer.from(signature);
+  return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
 }
 
 function allowedUser(claims) {
@@ -247,13 +268,19 @@ export default async function handler(request, response) {
     return fail(response, 404, 'File not found.');
   }
 
-  if (!pinMatches(text(request.headers['x-vault-pin']))) {
-    bump(pinFailures, failKey, MAX_PIN_FAILURES + 1);
-    return fail(response, 403, 'That PIN did not match.');
+  const sessionToken = text(request.headers['x-vault-session']);
+  const pinHeader = text(request.headers['x-vault-pin']);
+  if (!(sessionToken && validSession(sessionToken, claims.sub))) {
+    if (!pinHeader) return fail(response, 403, 'Your vault session expired. Enter the PIN again.');
+    if (!pinMatches(pinHeader)) {
+      bump(pinFailures, failKey, MAX_PIN_FAILURES + 1);
+      return fail(response, 403, 'That PIN did not match.');
+    }
+    pinFailures.delete(failKey);
   }
-  pinFailures.delete(failKey);
   if (checkOnly) {
-    response.status(204).end();
+    const expiresAt = Date.now() + SESSION_MS;
+    response.status(200).json({ session: signSession(claims.sub, expiresAt), expiresAt });
     return;
   }
 

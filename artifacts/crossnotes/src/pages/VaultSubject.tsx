@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useParams, Link, Redirect } from 'wouter';
 import { LockKeyhole } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -14,6 +14,27 @@ import BottomNav from '@/components/BottomNav';
 import VaultEntryRow from '@/components/VaultEntryRow';
 import '../crossnotes.css';
 
+const SESSION_KEY = 'cn-vault-session';
+interface VaultSession { token: string; expiresAt: number }
+
+function loadSession(): VaultSession | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null') as VaultSession | null;
+    return saved && saved.expiresAt > Date.now() + 5000 ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeSession(session: VaultSession | null) {
+  try {
+    if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* private mode: the PIN is simply asked again */
+  }
+}
+
 const SecurePdfViewer = lazy(() => import('@/components/SecurePdfViewer'));
 
 export default function VaultSubject() {
@@ -22,10 +43,19 @@ export default function VaultSubject() {
   const slug = params.slug || '';
   const isSecretShelf = slug === 'super-secret-stuffs-inside';
   const { user, loading: authLoading } = useAuth();
-  // The PIN is verified by the server. It lives in memory only and is sent with
-  // each protected request; nothing about it is stored or shipped in the bundle.
-  const [unlockedPin, setUnlockedPin] = useState<string | null>(null);
-  const isUnlocked = unlockedPin !== null;
+  // The server checks the PIN once and hands back a signed 10-minute session. Only that
+  // session (never the PIN) is kept, in this tab's sessionStorage.
+  const [session, setSessionState] = useState<VaultSession | null>(loadSession);
+  const isUnlocked = session !== null;
+  const setSession = useCallback((next: VaultSession | null) => {
+    storeSession(next);
+    setSessionState(next);
+  }, []);
+  useEffect(() => {
+    if (!session) return;
+    const timer = window.setTimeout(() => setSession(null), Math.max(0, session.expiresAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [session, setSession]);
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
   const [checking, setChecking] = useState(false);
@@ -76,8 +106,8 @@ export default function VaultSubject() {
     setBusy({ label: 'Verifying your sign-in and PIN...', pct: null });
     try {
       const token = await user.getIdToken();
-      await checkVaultAccess(token, pin);
-      setUnlockedPin(pin);
+      const result = await checkVaultAccess(token, pin);
+      setSession({ token: result.session, expiresAt: result.expiresAt });
       setPin('');
       setPinError('');
     } catch (error) {
@@ -90,19 +120,19 @@ export default function VaultSubject() {
   }
 
   async function openSecure(entry: VaultEntry) {
-    if (!user || unlockedPin === null || opening) return;
+    if (!user || !session || opening) return;
     setOpening(true);
     setOpenError('');
     setBusy({ label: 'Preparing your file securely (decrypting and watermarking)...', pct: null });
     try {
       const token = await user.getIdToken();
-      const data = await fetchSecurePdf(token, unlockedPin, secureId(entry.sourceUrl), (done, total) =>
+      const data = await fetchSecurePdf(token, session.token, secureId(entry.sourceUrl), (done, total) =>
         setBusy({ label: `Downloading part ${done} of ${total}...`, pct: done / total }),
       );
       setBusy({ label: 'Opening the secure viewer...', pct: 1 });
       setViewer({ title: entry.title, data });
     } catch (error) {
-      if (error instanceof SecureVaultError && (error.status === 401 || error.status === 403)) setUnlockedPin(null);
+      if (error instanceof SecureVaultError && (error.status === 401 || error.status === 403)) setSession(null);
       setOpenError(error instanceof SecureVaultError ? error.message : 'The file could not be opened. Try again.');
     } finally {
       setOpening(false);

@@ -5,6 +5,16 @@
       "emoji": "🤑",
       "entries": [
         {
+          "id": "geo-study-companion",
+          "title": "Geography Study Companion (Prelim, print and revise)",
+          "kind": "study_asset",
+          "year": 2026,
+          "medium": "English",
+          "license": "Caesar's own compilation",
+          "sourceUrl": "/vault/Geography/CrossNotes_Geography_Study_Companion.pdf",
+          "status": "verified"
+        },
+        {
           "id": "lastmintpdf",
           "title": "Last Mint PDF",
           "kind": "study_asset",

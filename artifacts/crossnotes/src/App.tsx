@@ -28,6 +28,7 @@ const Leaderboard = lazy(() => import('@/pages/Leaderboard'));
 const Shop = lazy(() => import('@/pages/Shop'));
 const AdminFeedback = lazy(() => import('@/pages/AdminFeedback'));
 const Credits = lazy(() => import('@/pages/Credits'));
+const Auth = lazy(() => import('@/pages/Auth'));
 const NotFound = lazy(() => import('@/pages/not-found'));
 const ExamMode = lazy(() => import('@/pages/ExamMode'));
 
@@ -63,6 +64,7 @@ export default function App() {
                           <Route path="/admin/feedback" component={AdminFeedback} />
                           <Route path="/credits" component={Credits} />
                           <Route path="/exam" component={ExamMode} />
+                          <Route path="/auth" component={Auth} />
                           <Route component={NotFound} />
                         </Switch>
                       </ErrorBoundary>

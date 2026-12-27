@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react';
-import { useParams } from 'wouter';
-import { Link } from 'wouter';
+import { useParams, Link, Redirect } from 'wouter';
 import { LockKeyhole } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -22,7 +21,7 @@ export default function VaultSubject() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug || '';
   const isSecretShelf = slug === 'super-secret-stuffs-inside';
-  const { user, signInWithGoogle } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   // The PIN is verified by the server. It lives in memory only and is sent with
   // each protected request; nothing about it is stored or shipped in the bundle.
   const [unlockedPin, setUnlockedPin] = useState<string | null>(null);
@@ -111,6 +110,17 @@ export default function VaultSubject() {
     }
   }
 
+  if (isSecretShelf && !user) {
+    if (authLoading) {
+      return (
+        <div className={`cn-body ${isDark ? 'dark-mode' : ''}`}>
+          <p className="text-sm p-6 text-center" style={{ color: 'var(--text-muted)' }}>Checking your account...</p>
+        </div>
+      );
+    }
+    return <Redirect to={`/auth?next=${encodeURIComponent(`/vault/${slug}`)}`} replace />;
+  }
+
   if (isSecretShelf && !isUnlocked) {
     return (
       <div className={`cn-body ${isDark ? 'dark-mode' : ''}`}>
@@ -126,12 +136,7 @@ export default function VaultSubject() {
               <h1 className="font-display font-black text-xl" style={{ color: 'var(--text)' }}>Enter the four-digit PIN</h1>
               <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>Unlock this collection of extra study PDFs.</p>
             </div>
-            {!user ? (
-              <>
-                <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Sign in first. This shelf is only for signed-in learners.</p>
-                <button className="clay-btn" type="button" onClick={() => void signInWithGoogle()}>Sign in with Google</button>
-              </>
-            ) : (
+            {user && (
               <>
             <label className="sr-only" htmlFor="secret-vault-pin">Four-digit PIN</label>
             <input

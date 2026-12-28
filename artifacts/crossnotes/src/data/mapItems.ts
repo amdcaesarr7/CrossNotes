@@ -1,0 +1,43 @@
+export type LL = [number, number];
+export type Item = { id: string; c: 'india' | 'brazil'; n: string; papers?: string[] } & (
+  | { t: 'p'; at: LL } | { t: 'l'; pts: LL[] } | { t: 'r'; poly: LL[] } | { t: 's'; states: string[] });
+const I = 'india', B = 'brazil';
+export const ITEMS: Item[] = [
+  { id: 'cancer', c: I, n: 'Tropic of Cancer', t: 'l', pts: [[68.5, 23.44], [93, 23.44]], papers: ['Mar 2022', 'Aug 2022', 'Jul 2023'] },
+  { id: 'kaveri', c: I, n: 'Kaveri River', t: 'l', pts: [[75.5, 12.4], [76.7, 12.4], [77.8, 12.1], [78.7, 10.85], [79.8, 11.15]], papers: ['Aug 2022'] },
+  { id: 'andaman', c: I, n: 'Andaman and Nicobar Islands', t: 's', states: ['Andaman and Nicobar'], papers: ['Aug 2022'] },
+  { id: 'kerala', c: I, n: 'State with highest sex ratio (Kerala)', t: 's', states: ['Kerala'], papers: ['Aug 2022'] },
+  { id: 'himachal', c: I, n: 'Northernmost state with least population density (Himachal Pradesh)', t: 's', states: ['Himachal Pradesh'], papers: ['Aug 2022'] },
+  { id: 'chilka', c: I, n: 'Lake Chilka', t: 'p', at: [85.35, 19.72], papers: ['Aug 2022', 'Mar 2023'] },
+  { id: 'sikkim', c: I, n: 'Sikkim', t: 's', states: ['Sikkim'], papers: ['Mar 2022'] },
+  { id: 'lakshadweep', c: I, n: 'Lakshadweep Islands', t: 'p', at: [72.7, 10.6], papers: ['Mar 2022'] },
+  { id: 'chennai', c: I, n: 'Chennai Port', t: 'p', at: [80.29, 13.1], papers: ['Mar 2022'] },
+  { id: 'digboi', c: I, n: 'Digboi oil refinery', t: 'p', at: [95.62, 27.39], papers: ['Mar 2022'] },
+  { id: 'southdense', c: I, n: 'A southern state with high population density', t: 's', states: ['Kerala', 'Tamil Nadu'], papers: ['Mar 2022'] },
+  { id: 'daman', c: I, n: 'Daman', t: 'p', at: [72.85, 20.41], papers: ['Mar 2023'] },
+  { id: 'westrain', c: I, n: 'Heavy rainfall region, west coast', t: 'r', poly: [[72.5, 20], [73.9, 20], [75.2, 15], [77.4, 8.5], [76.6, 8.4], [74.3, 12.8], [73.3, 16]], papers: ['Mar 2023'] },
+  { id: 'colddesert', c: I, n: 'Cold desert', t: 's', states: ['Ladakh'], papers: ['Mar 2023', 'Jul 2023'] },
+  { id: 'northdense', c: I, n: 'Northern region with high population density', t: 's', states: ['Uttar Pradesh', 'Bihar', 'Delhi'], papers: ['Mar 2023'] },
+  { id: 'kanyakumari', c: I, n: 'Kanyakumari', t: 'p', at: [77.54, 8.09], papers: ['Mar 2023'] },
+  { id: 'dolphin', c: I, n: 'Gangetic Dolphin', t: 'l', pts: [[80.3, 26.4], [83, 25.3], [85.1, 25.6], [87, 25.3], [88, 24.8]], papers: ['Jul 2023'] },
+  { id: 'aravali', c: I, n: 'Aravali Range', t: 'l', pts: [[72.7, 24.6], [73.7, 25.3], [74.6, 26.4], [75.8, 27.5], [76.9, 28.3]], papers: ['Jul 2023'] },
+  { id: 'wettest', c: I, n: 'Region of highest rainfall', t: 's', states: ['Meghalaya'], papers: ['Jul 2023'] },
+  { id: 'kochi', c: I, n: 'Kochi Port', t: 'p', at: [76.26, 9.97], papers: ['Jul 2023'] },
+  { id: 'pantanal', c: B, n: 'Pantanal', t: 'r', poly: [[-58, -16], [-55.5, -16], [-55, -19], [-57.5, -21], [-58, -19]], papers: ['Dec 2020'] },
+  { id: 'thorny', c: B, n: 'Thorny shrubs region', t: 'r', poly: [[-42, -3], [-37, -5], [-37, -9], [-40, -14], [-43.5, -15], [-44, -9], [-43, -5]], papers: ['Dec 2020', 'Feb 2026'] },
+  { id: 'pampas', c: B, n: 'Pampas grassland', t: 's', states: ['Rio Grande do Sul'], papers: ['Dec 2020', 'Mar 2024', 'Mar 2025'] },
+  { id: 'coffee', c: B, n: 'Coffee producing region', t: 's', states: ['Minas Gerais', 'São Paulo', 'Espírito Santo'], papers: ['Dec 2020'] },
+  { id: 'amapa', c: B, n: 'Northern state with high urban population (Amapa)', t: 's', states: ['Amapá'], papers: ['Dec 2020'] },
+  { id: 'manaus', c: B, n: 'Manaus Port', t: 'p', at: [-60.02, -3.12], papers: ['Dec 2020'] },
+  { id: 'neblina', c: B, n: 'Pico da Neblina (highest peak)', t: 'p', at: [-66, 0.8], papers: ['Mar 2024', 'Mar 2025'] },
+  { id: 'francisco', c: B, n: 'Sao Francisco River', t: 'l', pts: [[-46.4, -20.2], [-44.9, -17.3], [-43.5, -13.2], [-42, -9.6], [-40.5, -9.4], [-38.3, -9], [-36.4, -10.5]], papers: ['Mar 2024'] },
+  { id: 'marajo', c: B, n: 'Marajo Island', t: 'p', at: [-49.6, -0.9], papers: ['Mar 2024', 'Mar 2025'] },
+  { id: 'equator', c: B, n: 'Equator', t: 'l', pts: [[-70, 0], [-49.5, 0]], papers: ['Mar 2024', 'Feb 2026'] },
+  { id: 'brasilia', c: B, n: 'Capital of Brazil (Brasilia)', t: 'p', at: [-47.88, -15.79], papers: ['Mar 2024', 'Mar 2025'] },
+  { id: 'parana', c: B, n: 'Parana River', t: 'l', pts: [[-51, -20.1], [-53.3, -22.8], [-54.6, -25.6], [-56, -27.4], [-58.6, -27.3]], papers: ['Mar 2025'] },
+  { id: 'paraguay', c: B, n: 'Paraguay River', t: 'l', pts: [[-56.5, -14.5], [-57.7, -16.1], [-57.6, -19], [-57.9, -22.1]], papers: ['Feb 2026'] },
+  { id: 'coal', c: B, n: 'Coal producing region', t: 's', states: ['Santa Catarina', 'Rio Grande do Sul', 'Paraná'], papers: ['Feb 2026'] },
+  { id: 'rio', c: B, n: 'Rio de Janeiro', t: 'p', at: [-43.2, -22.9], papers: ['Feb 2026'] },
+  { id: 'lowurban', c: B, n: 'State with lowest urban population', t: 's', states: ['Maranhão'], papers: ['Feb 2026'] },
+];
+export const PAGES = [21,22,25,28,31,34,37,38,39,43,44,45,49,50,51,52,53,54,55,58,59,61,63,64,72,73,74,75,77,78];

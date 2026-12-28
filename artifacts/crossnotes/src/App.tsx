@@ -32,6 +32,8 @@ const Auth = lazy(() => import('@/pages/Auth'));
 const NotFound = lazy(() => import('@/pages/not-found'));
 const ExamMode = lazy(() => import('@/pages/ExamMode'));
 
+const MapLab = lazy(() => import('@/pages/MapLab'));
+
 const queryClient = new QueryClient();
 
 export default function App() {
@@ -63,6 +65,7 @@ export default function App() {
                           <Route path="/shop" component={Shop} />
                           <Route path="/admin/feedback" component={AdminFeedback} />
                           <Route path="/credits" component={Credits} />
+                          <Route path="/map-game" component={MapLab} />
                           <Route path="/exam" component={ExamMode} />
                           <Route path="/auth" component={Auth} />
                           <Route component={NotFound} />

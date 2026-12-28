@@ -434,7 +434,7 @@ interface XpComputation {
 /** Pure computation — no tx calls here. Firestore transactions require every
  *  read to happen before any write, so the caller must tx.get(userRef) itself
  *  (before touching progressRef with a write) and hand the profile in here. */
-function computeXpAndStreak(profile: UserProfile | null, baseXp: number): XpComputation {
+export function computeXpAndStreak(profile: UserProfile | null, baseXp: number): XpComputation {
   const prevXp = profile?.xp ?? 0; // level is always displayed from `xp` elsewhere in the app — keep this consistent
   const now = new Date();
   const lastStudied = profile?.lastStudied?.toDate() ?? null;

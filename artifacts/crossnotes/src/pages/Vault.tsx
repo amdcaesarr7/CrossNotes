@@ -1,3 +1,4 @@
+import { useVaultXp } from '@/hooks/useGameXp';
 import { useState, useEffect } from 'react';
 import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'wouter';
@@ -12,6 +13,7 @@ import BottomNav from '@/components/BottomNav';
 import '../crossnotes.css';
 
 export default function Vault() {
+  useVaultXp();
   const { isDark } = useTheme();
   const subjects = useStaticSubjects();
   const [shelvesWithContent, setShelvesWithContent] = useState<Set<string> | null>(null);

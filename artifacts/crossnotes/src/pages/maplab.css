@@ -1,0 +1,13 @@
+.maplab { max-width: 760px; margin: 0 auto; padding: 16px 16px 96px; color: var(--ink); }
+.maplab h1 { font-size: 1.6rem; font-weight: 800; }
+.maplab .ml-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.maplab button, .maplab select { min-height: 44px; padding: 0 14px; border: 1px solid var(--ink-subtle); border-radius: 10px; background: var(--bg-card); color: var(--ink); font: inherit; }
+.maplab button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.maplab .ml-mew { display: flex; align-items: center; gap: 10px; }
+.maplab .ml-ask { font-weight: 700; font-size: 1.15rem; }
+.maplab .ml-scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--ink-subtle); border-radius: 10px; background: var(--bg-card); }
+.maplab svg { display: block; touch-action: manipulation; }
+.maplab .outline, .maplab .state { fill: var(--bg-card); stroke: var(--ink-muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.maplab .mark { fill: var(--accent); fill-opacity: .55; stroke: var(--accent); stroke-width: 2; }
+.maplab .mark.line { fill: none; stroke-width: 6; }
+.maplab img { width: 100%; height: auto; margin: 8px 0; }

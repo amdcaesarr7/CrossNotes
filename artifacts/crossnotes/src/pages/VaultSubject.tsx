@@ -1,3 +1,4 @@
+import { useVaultXp } from '@/hooks/useGameXp';
 import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useParams, Link, Redirect } from 'wouter';
 import { LockKeyhole } from 'lucide-react';
@@ -38,6 +39,7 @@ function storeSession(session: VaultSession | null) {
 const SecurePdfViewer = lazy(() => import('@/components/SecurePdfViewer'));
 
 export default function VaultSubject() {
+  useVaultXp();
   const { isDark } = useTheme();
   const params = useParams<{ slug: string }>();
   const slug = params.slug || '';

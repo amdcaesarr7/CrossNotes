@@ -1,3 +1,4 @@
+import MapLabCard from '@/components/MapLabCard';
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { Trophy, Target, Zap, ChevronRight, LogIn, Snowflake, BellRing, X, Coins, ShieldCheck } from 'lucide-react';
@@ -145,6 +146,7 @@ export default function Dashboard() {
       <AppHeader />
 
       <main className="page-content" style={{ gap: 20, paddingTop: 20 }}>
+        <MapLabCard />
 
         {/* First viewport: greeting + streak/XP + one primary CTA */}
         <section className="dash-hero">

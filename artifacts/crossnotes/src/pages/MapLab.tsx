@@ -118,7 +118,7 @@ export default function MapLab() {
   let view;
   if (page !== null) view = (<>
     <header><button onClick={() => setPage(null)} aria-label="Close book">X</button><b>Diagram {page + 1} of {PAGES.length}</b><span /></header>
-    <div className="gm-book"><img src={`${import.meta.env.BASE_URL}data/map/pages/${PAGES[page]}.jpg`} alt={`Textbook PDF page ${PAGES[page]}`}
+    <div className="gm-book"><img src={`${import.meta.env.BASE_URL}data/map/pages/${PAGES[page]}.jpg?v=2`} alt={`Textbook PDF page ${PAGES[page]}`}
       onClick={(e) => e.currentTarget.classList.toggle('big')} /></div>
     <footer><button disabled={page === 0} onClick={() => setPage(page - 1)}>Back</button>
       <button className="gm-go" disabled={page === PAGES.length - 1} onClick={() => setPage(page + 1)}>Next</button></footer>

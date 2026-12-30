@@ -1,3 +1,4 @@
+import MapLabCard from '@/components/MapLabCard';
 import { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'wouter';
@@ -274,7 +275,7 @@ export default function Subject() {
       <AppHeader backHref="/subjects" backLabel="Subjects" />
 
       <main className="page-content" style={{ maxWidth: 680 }}>
-        {slug === 'geography' && <Link href="/map-game" className="chapter-actions-link">Play Map Lab: India and Brazil map marking</Link>}
+        {slug === 'geography' && <MapLabCard />}
         {/* Subject hero */}
         <div
           className="clay-card p-4 sm:p-5 flex items-center gap-3 sm:gap-4"

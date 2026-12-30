@@ -146,7 +146,7 @@ export default function Dashboard() {
       <AppHeader />
 
       <main className="page-content" style={{ gap: 20, paddingTop: 20 }}>
-        <MapLabCard />
+        <MapLabCard isNew />
 
         {/* First viewport: greeting + streak/XP + one primary CTA */}
         <section className="dash-hero">

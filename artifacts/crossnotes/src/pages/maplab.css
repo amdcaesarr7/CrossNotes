@@ -1,13 +1,47 @@
-.maplab { max-width: 760px; margin: 0 auto; padding: 16px 16px 96px; color: var(--ink); }
-.maplab h1 { font-size: 1.6rem; font-weight: 800; }
-.maplab .ml-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.maplab button, .maplab select { min-height: 44px; padding: 0 14px; border: 1px solid var(--ink-subtle); border-radius: 10px; background: var(--bg-card); color: var(--ink); font: inherit; }
-.maplab button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.maplab .ml-mew { display: flex; align-items: center; gap: 10px; }
-.maplab .ml-ask { font-weight: 700; font-size: 1.15rem; }
-.maplab .ml-scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--ink-subtle); border-radius: 10px; background: var(--bg-card); }
-.maplab svg { display: block; touch-action: manipulation; }
-.maplab .outline, .maplab .state { fill: var(--bg-card); stroke: var(--ink-muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.maplab .mark { fill: var(--accent); fill-opacity: .55; stroke: var(--accent); stroke-width: 2; }
-.maplab .mark.line { fill: none; stroke-width: 6; }
-.maplab img { width: 100%; height: auto; margin: 8px 0; }
+.gm { position: fixed; inset: 0; z-index: 300; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; overflow: hidden; overscroll-behavior: none; background: var(--bg); color: var(--ink); padding: calc(10px + env(safe-area-inset-top)) max(12px, calc(50% - 370px)) calc(10px + env(safe-area-inset-bottom)); }
+.gm button, .gm .gm-x { min-height: 46px; padding: 0 16px; border: 2px solid var(--ink-subtle); border-bottom-width: 5px; border-radius: 16px; background: var(--bg-card); color: var(--ink); font: inherit; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform .08s; }
+.gm button:active { transform: translateY(3px); border-bottom-width: 2px; }
+.gm button:disabled { opacity: .4; }
+.gm button[aria-pressed="true"], .gm .gm-go { background: var(--accent); border-color: #4d0b0b; color: #fff; }
+.gm header, .gm footer, .gm nav, .gm-ask, .gm-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gm nav > *, .gm footer > button { flex: 1; }
+.gm footer { min-height: 64px; }
+.gm footer.good, .gm footer.bad { border-radius: 18px; padding: 8px 12px; color: #fff; background: #2e7d00; animation: rise .25s ease-out; }
+.gm footer.bad { background: #c0262d; }
+.gm footer p { flex: 1; margin: 0; font-size: .9rem; } .gm footer p b { display: block; font-size: 1.15rem; }
+.gm footer.good button, .gm footer.bad button { flex: 0 0 auto; background: #fff; border-color: #ddd; color: #222; }
+.gm-bar { flex: 1; height: 16px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+.gm-bar i { display: block; height: 100%; background: linear-gradient(90deg, #46a302, #8ee000); transition: width .4s cubic-bezier(.3, 1.6, .5, 1); }
+.gm-hearts { color: #e0243c; font-size: 1.2rem; animation: pop .4s; }
+.gm-bubble { flex: 1; margin: 0; padding: 10px 14px; border: 2px solid var(--ink-subtle); border-radius: 18px; background: var(--bg-card); font-weight: 800; }
+.gm-bubble small { display: block; color: var(--accent); }
+.gm-levels { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+.gm-levels button { flex-direction: column; min-height: 0; padding: 4px; border-radius: 24px; }
+.gm-levels button.won { border-color: #e6a800; background: color-mix(in srgb, #ffc800 22%, var(--bg-card)); }
+.gm em { font-style: normal; color: var(--ink-subtle); } .gm em.on, .gm b.gm-stars { color: #e6a800; }
+.gm-map { flex: 1; min-height: 0; position: relative; border: 2px solid var(--ink-subtle); border-radius: 20px; overflow: hidden; background: color-mix(in srgb, #38bdf8 22%, var(--bg-card)); }
+.gm-pan { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
+.gm-pan svg { display: block; touch-action: manipulation; }
+.gm-zoom { position: absolute; right: 8px; bottom: 8px; display: grid; gap: 6px; }
+.gm .land, .gm .state { fill: var(--bg-card); stroke: var(--ink-muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gm .land { stroke-width: 2.5; }
+.gm .c0 { fill: #ffd6a5; } .gm .c1 { fill: #caffbf; } .gm .c2 { fill: #fdffb6; } .gm .c3 { fill: #ffc6ff; } .gm .c4 { fill: #d7c9ff; }
+.gm .plain .state { fill: var(--bg-card); }
+.gm .mark { fill: var(--accent); fill-opacity: .7; stroke: #fff; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: pop .45s; }
+.gm .mark.line { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+.gm .hint { animation: blink .7s infinite alternate; }
+.gm-hero { justify-content: flex-start; }
+.gm-end { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.gm-end h1 { font-size: 2rem; margin: 8px 0; animation: pop .5s; }
+.gm-big { font-size: 3.5rem; animation: pop .7s; }
+.gm-book { flex: 1; min-height: 0; overflow: auto; text-align: center; background: #fff; border-radius: 16px; }
+.gm-book img { width: 100%; height: 100%; object-fit: contain; }
+.gm-book img.big { width: 220%; height: auto; }
+.gm-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.gm-confetti i { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { to { transform: translateY(105dvh) rotate(720deg); } }
+@keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(100%); } }
+@keyframes blink { to { opacity: .25; } }
+@media (max-height: 500px) { .gm { gap: 4px; padding-top: 4px; padding-bottom: 4px; } .gm button, .gm .gm-x { min-height: 36px; } .gm footer { min-height: 44px; } .gm-hero, .gm-ask svg, .gm-ask img, .gm-end svg, .gm-end img { display: none; } .gm-bubble { padding: 2px 10px; } }
+@media (prefers-reduced-motion: reduce) { .gm * { animation: none !important; transition: none !important; } .gm-confetti { display: none; } }

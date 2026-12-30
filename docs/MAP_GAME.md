@@ -19,3 +19,9 @@
 ## Check before trusting
 - Rivers, ranges and natural regions are simplified, hand-placed shapes. Compare them with the textbook.
 - Choices to confirm with a teacher: dense north, coffee, coal, pampas states, and lowest urban state (Maranhao).
+
+## Game layout (current; replaces the Learn, Practice and Exam tabs above)
+- Levels of up to six places: three hearts, wrong places return at the end, "Show me" reveals the answer and costs a star.
+- Board boss: a past paper, any four, score out of 4.
+- Diagram book: textbook pages one at a time, tap to enlarge.
+- Sound and vibration (device permitting); stars are stored on the device, XP in the database.

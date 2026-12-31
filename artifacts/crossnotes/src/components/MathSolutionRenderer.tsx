@@ -65,7 +65,7 @@ function SolutionImage({ source, rawAlt }: { source: string; rawAlt: string }) {
     <figure className={`solution-image${failed ? ' is-unavailable' : ''}`}>
       <div className="solution-image-frame">
         {failed ? (
-          <div className="solution-image-fallback"><ImageIcon size={20} /><span>Diagram unavailable on this device</span></div>
+          <div className="solution-image-fallback"><ImageIcon size={20} /><a href={imageSource} target="_blank" rel="noreferrer" className="solution-inline-link">Open diagram in a new tab</a></div>
         ) : (
           <img
             src={imageSource}

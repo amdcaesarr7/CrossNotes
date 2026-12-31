@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link } from 'wouter';
+import AppHeader from '@/components/AppHeader';
+import LoginPrompt from '@/components/LoginPrompt';
 import MewMascot from '@/components/MewMascot';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -36,7 +38,7 @@ function inside(p: number[], poly: number[][]) {
   }, false);
 }
 
-export default function MapLab() {
+function MapLabGame() {
   const { isDark } = useTheme();
   const uid = useAuth().user?.uid;
   const [tab, setTab] = useState<'india' | 'brazil' | 'boss'>('india');
@@ -176,4 +178,19 @@ export default function MapLab() {
   </>);
 
   return <div className={`cn-body ${isDark ? 'dark-mode' : ''}`}><main className="gm">{view}</main></div>;
+}
+
+export default function MapLab() {
+  const { user, loading } = useAuth();
+  const { isDark } = useTheme();
+  if (loading) return null;
+  if (user) return <MapLabGame />;
+  return (
+    <div className={`cn-body ${isDark ? 'dark-mode' : ''}`}>
+      <AppHeader backHref="/" backLabel="Back" />
+      <main className="immersive-content">
+        <LoginPrompt title="Log in to play" message="The map game needs an account to work." />
+      </main>
+    </div>
+  );
 }

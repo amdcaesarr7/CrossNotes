@@ -1,3 +1,4 @@
+import LoginPrompt from '@/components/LoginPrompt';
 import { useState, useMemo, useRef, useDeferredValue } from 'react';
 import { Loader2, CheckCircle2, LayoutList, FileText, PenSquare, Shuffle, ToggleLeft, HelpCircle, Sparkles, Target, BookOpen } from 'lucide-react';
 import { Link, useParams } from 'wouter';
@@ -34,6 +35,7 @@ export default function Notes() {
   const { isDark } = useTheme();
   const [marked, setMarked] = useState(false);
   const [marking, setMarking] = useState(false);
+  const [askLogin, setAskLogin] = useState(false);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const notesRef = useRef<HTMLDivElement>(null);
@@ -58,7 +60,7 @@ export default function Notes() {
   useBreadcrumb(breadcrumbs);
 
   const handleMark = async () => {
-    if (!user) { toast.error('Sign in first to earn XP!'); return; }
+    if (!user) { setAskLogin(true); return; }
     if (marked) return;
     setMarking(true);
     try {
@@ -196,6 +198,9 @@ export default function Notes() {
 
             {/* Mark as read — sticky */}
             <div className="sticky bottom-4">
+              {askLogin && !user ? (
+                <LoginPrompt title="You did a great job!" message="Log in to earn XP and unlock more features." />
+              ) : (
               <button
                 onClick={handleMark}
                 disabled={marked || marking}
@@ -209,6 +214,7 @@ export default function Notes() {
                   : <><CheckCircle2 size={18} /> {isMathsPracticeLibrary ? 'Finish chapter library' : isSolutionLibrary ? 'Finish this solution set' : 'Mark as Read'} · +10 XP</>
                 }
               </button>
+              )}
             </div>
           </>
         )}

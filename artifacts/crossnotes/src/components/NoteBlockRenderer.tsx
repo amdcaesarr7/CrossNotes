@@ -112,15 +112,33 @@ export default function NoteBlockRenderer({ note, index, subjectSlug }: { note: 
       return (
         <NoteCard note={note} index={index}>
           <div className="note-prose flex flex-col gap-2.5">
-            {(note.content || '').split('\n').map((line, li) =>
-              line.trim() === ''
-                ? <br key={li} />
-                : <p key={li}>{line}</p>
-            )}
+            <TextWithSvg content={note.content || ''} alt={note.title ?? 'Diagram'} />
           </div>
         </NoteCard>
       );
   }
+}
+
+/** Renders inline <svg> markup as an image (scripts cannot run inside <img>); other lines stay text. */
+function TextWithSvg({ content, alt }: { content: string; alt: string }) {
+  return content.split(/(<svg[\s\S]*?<\/svg>)/i).map((part, pi) => {
+    if (/^<svg/i.test(part)) {
+      const svg = part.includes('xmlns=') ? part : part.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+      return (
+        <img
+          key={pi}
+          src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+          alt={alt}
+          className="block w-full h-auto mx-auto rounded-xl bg-white p-2"
+          style={{ maxWidth: 600 }}
+        />
+      );
+    }
+    const text = part.replace(/^\s*svg\s*$/im, '').trim();
+    return text && text.split('\n').map((line, li) =>
+      line.trim() === '' ? <br key={`${pi}-${li}`} /> : <p key={`${pi}-${li}`}>{line}</p>
+    );
+  });
 }
 
 function AnswerSetsBlock({ note, index, separateSubanswers }: { note: StaticNote; index: number; separateSubanswers: boolean }) {

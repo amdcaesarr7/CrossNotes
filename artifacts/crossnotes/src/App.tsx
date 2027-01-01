@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { SoundProvider } from '@/contexts/SoundContext';
 import { MewProvider } from '@/contexts/MewContext';
 import { ExamProvider } from '@/contexts/ExamContext';
+import VisitTracker from '@/components/VisitTracker';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import AuthStartupGate from '@/components/AuthStartupGate';
 import FirstUseTour from '@/components/FirstUseTour';
@@ -43,6 +44,7 @@ export default function App() {
       <Analytics />
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <VisitTracker />
           <ThemeProvider>
             <SoundProvider>
               <MewProvider>

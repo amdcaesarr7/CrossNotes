@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import AppHeader from '@/components/AppHeader';
 import FeedbackAnalytics from '@/components/FeedbackAnalytics';
+import VisitAnalytics from '@/components/VisitAnalytics';
 import BottomNav from '@/components/BottomNav';
 import {
   type FeedbackItem,
@@ -148,6 +149,8 @@ export default function AdminFeedback() {
             <span className="summary-icon resolved"><CheckCircle2 size={18} /></span><span><strong>{summary.resolved}</strong><small>Resolved</small></span>
           </button>
         </section>
+
+        <VisitAnalytics />
 
         <FeedbackAnalytics items={items} />
 

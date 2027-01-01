@@ -20,7 +20,7 @@
 // Keep in sync: the VAULT_CACHE name here must equal the one in
 // src/lib/offlineVault.ts.
 
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 const APP_CACHE = `crossnotes-app-${APP_VERSION}`;
 const CONTENT_CACHE = 'crossnotes-content-v1';
 const VAULT_CACHE = 'crossnotes-vault-v1';
@@ -80,10 +80,15 @@ function cacheFirst(request, cacheName = APP_CACHE) {
   return caches.open(cacheName).then((cache) =>
     cache.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok) cache.put(request, response.clone());
-        return response;
-      });
+      // A missing build file can come back as the HTML shell. Never keep that;
+      // retry past the browser cache in case a bad copy is stuck there.
+      const isHtml = (r) => (r.headers.get('content-type') || '').includes('text/html');
+      return fetch(request)
+        .then((response) => (isHtml(response) ? fetch(request, { cache: 'reload' }) : response))
+        .then((response) => {
+          if (response && response.ok && !isHtml(response)) cache.put(request, response.clone());
+          return response;
+        });
     }),
   );
 }
